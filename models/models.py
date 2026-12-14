@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-
+from datetime import date
 class Adoptante(models.Model):
     _name = 'refugioggj.adoptante'
     _description = 'Adoptante'
@@ -35,7 +35,6 @@ class Adoptante(models.Model):
     def compute_total_solicitudes(self):
         for adoptante in self:
                 adoptante.total_solicitudes = len(adoptante.solicitud_ids)
-
 
 
 class Animal(models.Model):
@@ -79,6 +78,20 @@ class Animal(models.Model):
         for adoptante in self:
                 adoptante.total_solicitudes = len(adoptante.solicitud_ids)
 
+
+    @api.constrains('nombre')
+    def check_nombre(self):
+        for animal in self:
+            for letra in animal.nombre :
+                if letra.isdigit():
+                    raise ValueError("El nombre no puede contener numeros")
+
+
+    @api.constrains('fecha_nacimiento')
+    def check_fecha_nacimiento(self):
+        for animal in self:
+            if animal.fecha_nacimiento > date.today():
+                raise ValueError("La fecha de nacimiento no puede ser posterior a hoy")
 
 
 class Solicitudes(models.Model):
