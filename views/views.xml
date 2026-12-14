@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+
+        <!-- Lista de entradas -->
+        <record model="ir.ui.view" id="entradas.list">
+            <field name="name">Lista de entradas</field>
+            <field name="model">entradas.entradas</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="precio"/>
+                    <field name="tasas"/>
+                    <field name="butaca"/>
+                    <field name="seccion"/>
+                    <field name="fila"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Formulario de animales-->
+        <record model="ir.ui.view" id="refugioggj.form_animal">
+            <field name="name">Formulario de Animales</field>
+            <field name="model">refugioggj.animal</field>
+            <field name="arch" type="xml">
+                <form string="Compra de animales">
+                    <sheet>
+
+                        <separator string="Datos de precio"/>
+                        <group>
+                            <field name="precio"/>
+                            <field name="tasas"/>
+                            <field name="pagada"/>
+                            <field name="precio_total"/>
+                            <field name="precio_sin_iva"/>
+                            <field name="impuesto"/>
+                        </group>
+
+                        <separator string="Datos de ubicación"/>
+                        <group>
+                            <field name="butaca"/>
+                            <field name="seccion"/>
+                            <field name="fila"/>
+                            <field name="num_referencia"/>
+                        </group>
+
+                        <separator string="Datos del cliente"/>
+                        <group>
+                            <field name="id_cliente"/>
+                        </group>
+
+                        <separator string="Datos del grupo"/>
+                        <group>
+                            <field name="grupos"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Datos generales">
+                                <separator string="Sinopsis"/>
+                                <field name="sinopsis"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Kanban de clientes -->
+        <record id="view_entrada_cliente_kanban" model="ir.ui.view">
+            <field name="name">entradas.cliente.kanban</field>
+            <field name="model">entradas.cliente</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="nombre"/>
+                    <field name="apellido"/>
+                    <field name="estado"/>
+                    <field name="imagen"/>
+
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <field name="imagen"
+                                                   widget="image"
+                                                   width="60px"
+                                                   heigth="60px"/>
+                                        </td>
+                                        <tr>
+                                            <td>
+                                            <strong>Nombre:</strong>
+                                        </td>
+                                        <td>
+                                            <field name="nombre"/>
+                                        </td>
+
+                                        </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <strong>Apellido:</strong>
+                                        </td>
+                                        <td>
+                                            <field name="apellido"/>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>
+                                            <strong>Estado:</strong>
+                                        </td>
+                                        <td>
+                                            <field name="estado"/>
+                                        </td>
+                                    </tr>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Lista de clientes -->
+        <record model="ir.ui.view" id="entradas.list_cliente">
+            <field name="name">Lista de clientes</field>
+            <field name="model">entradas.cliente</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nombre"/>
+                    <field name="apellido"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Lista de grupos -->
+        <record model="ir.ui.view" id="entradas.list_artistas_grupos">
+            <field name="name">Lista de artistas y grupos</field>
+            <field name="model">entradas.grupos</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nombre_grupo"/>
+                    <field name="nacionalidad"/>
+                    <field name="activos"/>
+                    <field name="num_integrantes"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Acción de entradas -->
+        <record model="ir.actions.act_window" id="entradas.action_window">
+            <field name="name">Entradas</field>
+            <field name="res_model">entradas.entradas</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Acción de clientes -->
+        <record model="ir.actions.act_window"
+                id="entradas.action_window_cliente">
+            <field name="name">Clientes</field>
+            <field name="res_model">entradas.cliente</field>
+            <field name="view_mode">tree,form,kanban</field>
+        </record>
+
+        <!-- Acción de grupos -->
+        <record model="ir.actions.act_window"
+                id="entradas.action_window_artistas_grupos">
+            <field name="name">Grupos y artistas</field>
+            <field name="res_model">entradas.grupos</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menús -->
+        <menuitem name="Entradas"
+                  id="entradas.menu_root"/>
+
+        <menuitem name="Compra de entradas"
+                  id="entradas.menu_1"
+                  parent="entradas.menu_root"/>
+
+        <menuitem name="Clientes"
+                  id="entradas.menu_2"
+                  parent="entradas.menu_root"/>
+
+        <menuitem name="Lista"
+                  id="entradas.menu_1_list"
+                  parent="entradas.menu_1"
+                  action="entradas.action_window"/>
+
+        <menuitem name="Grupos y artistas"
+                  id="entradas.menu_1_grupos"
+                  parent="entradas.menu_1"
+                  action="entradas.action_window_artistas_grupos"/>
+
+        <menuitem name="Lista"
+                  id="entradas.menu_2_list"
+                  parent="entradas.menu_2"
+                  action="entradas.action_window_cliente"/>
+
+    </data>
+</odoo>
