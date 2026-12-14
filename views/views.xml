@@ -25,39 +25,36 @@
             <field name="arch" type="xml">
                 <form string="Compra de animales">
                     <sheet>
+                        <p><strong>Nombre</strong></p>
+                        <field name="nombre"/>
+                        <field name="imagen" widget="image"/>
 
-                        <separator string="Datos de precio"/>
+
+                        <separator string="Datos del animal"/>
                         <group>
-                            <field name="precio"/>
-                            <field name="tasas"/>
-                            <field name="pagada"/>
-                            <field name="precio_total"/>
-                            <field name="precio_sin_iva"/>
-                            <field name="impuesto"/>
+                            <field name="especie"/>
+                            <field name="sexo"/>
+                            <field name="raza"/>
+                            <field name="estado"/>
                         </group>
 
-                        <separator string="Datos de ubicación"/>
+                        <separator string="FECHAS E IDENTIFICACION"/>
                         <group>
-                            <field name="butaca"/>
-                            <field name="seccion"/>
-                            <field name="fila"/>
-                            <field name="num_referencia"/>
+                            <field name="fecha_nacimiento"/>
+                            <field name="fecha_ingreso"/>
+                            <field name="total_solicitudes"/>
                         </group>
 
-                        <separator string="Datos del cliente"/>
-                        <group>
-                            <field name="id_cliente"/>
-                        </group>
-
-                        <separator string="Datos del grupo"/>
-                        <group>
-                            <field name="grupos"/>
-                        </group>
-
+                        <separator string="PESTAÑA:SOLICITUDES DE ADOPCION"/>
                         <notebook>
-                            <page string="Datos generales">
-                                <separator string="Sinopsis"/>
-                                <field name="sinopsis"/>
+                            <page string="Solicitudes de adopcion">
+                                <field name="solicitud_ids"/>
+                                <tree>
+                                  <field name="referencia"/>
+                                  <field name="fecha_solicitud" string="Fecha"/>
+                                  <field name="adoptante_id"/>
+                                  <field name="estado"/>
+                                </tree>
                             </page>
                         </notebook>
 
