@@ -3,17 +3,19 @@
 <odoo>
     <data>
 
-        <!-- Lista de entradas -->
-        <record model="ir.ui.view" id="entradas.list">
-            <field name="name">Lista de entradas</field>
-            <field name="model">entradas.entradas</field>
+        <!-- Lista de Animales -->
+        <record model="ir.ui.view" id="refugioggj.animal_list">
+            <field name="name">Lista de Animales</field>
+            <field name="model">refugioggj.animal</field>
             <field name="arch" type="xml">
                 <tree>
-                    <field name="precio"/>
-                    <field name="tasas"/>
-                    <field name="butaca"/>
-                    <field name="seccion"/>
-                    <field name="fila"/>
+                    <field name="nombre"/>
+                    <field name="especie"/>
+                    <field name="sexo"/>
+                    <field name="raza"/>
+                    <field name="estado"/>
+                    <field name="fecha_nacimiento"/>
+                    <field name="fecha_ingreso"/>
                 </tree>
             </field>
         </record>
@@ -25,39 +27,48 @@
             <field name="arch" type="xml">
                 <form string="Compra de animales">
                     <sheet>
-
-                        <separator string="Datos de precio"/>
                         <group>
-                            <field name="precio"/>
-                            <field name="tasas"/>
-                            <field name="pagada"/>
-                            <field name="precio_total"/>
-                            <field name="precio_sin_iva"/>
-                            <field name="impuesto"/>
+                        <field name="nombre"/>
                         </group>
 
-                        <separator string="Datos de ubicación"/>
                         <group>
-                            <field name="butaca"/>
-                            <field name="seccion"/>
-                            <field name="fila"/>
-                            <field name="num_referencia"/>
+                         <field name="imagen" widget="image" width="60px" height="60px"/>
                         </group>
 
-                        <separator string="Datos del cliente"/>
+                        <separator string="Datos del animal"/>
+
                         <group>
-                            <field name="id_cliente"/>
+                        <group>
+                            <field name="especie"/>
+                            <field name="sexo"/>
                         </group>
 
-                        <separator string="Datos del grupo"/>
                         <group>
-                            <field name="grupos"/>
+                            <field name="raza"/>
+                            <field name="estado"/>
+                        </group>
                         </group>
 
+                        <separator string="FECHAS E IDENTIFICACION"/>
+                        <group>
+                            <group> <field name="fecha_nacimiento"/></group>
+                            <group> <field name="fecha_ingreso"/></group>
+                            <group> <field name="total_solicitudes"/></group>
+
+
+                        </group>
+
+                        <separator string="PESTAÑA:SOLICITUDES DE ADOPCION"/>
                         <notebook>
-                            <page string="Datos generales">
-                                <separator string="Sinopsis"/>
-                                <field name="sinopsis"/>
+                            <page string="Solicitudes de adopcion">
+                                <field name="solicitud_ids">
+                                <tree>
+                                  <field name="referencia"/>
+                                  <field name="fecha_solicitud" string="Fecha"/>
+                                  <field name="adoptante_id"/>
+                                  <field name="estado"/>
+                                </tree>
+                                </field>
                             </page>
                         </notebook>
 
@@ -66,141 +77,117 @@
             </field>
         </record>
 
-        <!-- Kanban de clientes -->
-        <record id="view_entrada_cliente_kanban" model="ir.ui.view">
-            <field name="name">entradas.cliente.kanban</field>
-            <field name="model">entradas.cliente</field>
-            <field name="arch" type="xml">
-                <kanban>
-                    <field name="nombre"/>
-                    <field name="apellido"/>
-                    <field name="estado"/>
-                    <field name="imagen"/>
 
-                    <templates>
-                        <t t-name="kanban-box">
-                            <div class="oe_kanban_card">
-                                <table>
-                                    <tr>
-                                        <td>
-                                            <field name="imagen"
-                                                   widget="image"
-                                                   width="60px"
-                                                   heigth="60px"/>
-                                        </td>
-                                        <tr>
-                                            <td>
-                                            <strong>Nombre:</strong>
-                                        </td>
-                                        <td>
-                                            <field name="nombre"/>
-                                        </td>
-
-                                        </tr>
-
-
-                                    <tr>
-                                        <td>
-                                            <strong>Apellido:</strong>
-                                        </td>
-                                        <td>
-                                            <field name="apellido"/>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>
-                                            <strong>Estado:</strong>
-                                        </td>
-                                        <td>
-                                            <field name="estado"/>
-                                        </td>
-                                    </tr>
-                                    </tr>
-                                </table>
-                            </div>
-                        </t>
-                    </templates>
-                </kanban>
-            </field>
-        </record>
-
-        <!-- Lista de clientes -->
-        <record model="ir.ui.view" id="entradas.list_cliente">
-            <field name="name">Lista de clientes</field>
-            <field name="model">entradas.cliente</field>
+        <!-- Lista de adoptantes -->
+        <record model="ir.ui.view" id="refugioggj.adoptnte_list">
+            <field name="name">Lista de Adoptantes</field>
+            <field name="model">refugioggj.adoptante</field>
             <field name="arch" type="xml">
                 <tree>
-                    <field name="nombre"/>
-                    <field name="apellido"/>
-                    <field name="estado"/>
+                    <field name="nombre_completo"/>
+                    <field name="dni"/>
+                    <field name="email"/>
+                    <field name="telefono"/>
+                    <field name="fecha_alta"/>
                 </tree>
             </field>
         </record>
 
-        <!-- Lista de grupos -->
-        <record model="ir.ui.view" id="entradas.list_artistas_grupos">
-            <field name="name">Lista de artistas y grupos</field>
-            <field name="model">entradas.grupos</field>
+          <!-- Formulario de animales-->
+        <record model="ir.ui.view" id="refugioggj.form_adoptante">
+            <field name="name">Formulario de Adoptante</field>
+            <field name="model">refugioggj.adoptante</field>
             <field name="arch" type="xml">
-                <tree>
-                    <field name="nombre_grupo"/>
-                    <field name="nacionalidad"/>
-                    <field name="activos"/>
-                    <field name="num_integrantes"/>
-                </tree>
+                <form string="Registro de Adoptante">
+                    <sheet>
+                        <group>
+                        <field name="nombre_completo"/>
+                        </group>
+
+                        <separator string="DATOS PERSONALES"/>
+
+                        <group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="apellidos"/>
+                        </group>
+
+                        <group>
+                            <field name="dni"/>
+                            <field name="fecha_alta"/>
+                        </group>
+                        </group>
+
+                        <separator string="DATOS DE CONTACTO"/>
+                        <group>
+                            <group> <field name="telefono"/></group>
+                            <group> <field name="total_solicitudes"/></group>
+                            <group> <field name="email"/></group>
+
+
+                        </group>
+
+                        <separator string="PESTAÑA:SOLICITUDES REALIZADAS"/>
+                        <notebook>
+                            <page string="Solicitudes de adopcion">
+                                <field name="solicitud_ids">
+                                <tree>
+                                  <field name="referencia"/>
+                                  <field name="fecha_solicitud" string="Fecha"/>
+                                  <field name="animal_id"/>
+                                  <field name="estado"/>
+                                </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
             </field>
         </record>
 
-        <!-- Acción de entradas -->
-        <record model="ir.actions.act_window" id="entradas.action_window">
-            <field name="name">Entradas</field>
-            <field name="res_model">entradas.entradas</field>
+
+
+        <!-- Acción de Animales -->
+        <record model="ir.actions.act_window" id="refugioggj.action_window">
+            <field name="name">Animales</field>
+            <field name="res_model">refugioggj.animal</field>
             <field name="view_mode">tree,form</field>
         </record>
 
-        <!-- Acción de clientes -->
-        <record model="ir.actions.act_window"
-                id="entradas.action_window_cliente">
-            <field name="name">Clientes</field>
-            <field name="res_model">entradas.cliente</field>
-            <field name="view_mode">tree,form,kanban</field>
-        </record>
-
-        <!-- Acción de grupos -->
-        <record model="ir.actions.act_window"
-                id="entradas.action_window_artistas_grupos">
-            <field name="name">Grupos y artistas</field>
-            <field name="res_model">entradas.grupos</field>
+        <!-- Accion de Adoptantes -->
+        <record model="ir.actions.act_window" id="refugioggj.action_window_adoptante">
+            <field name="name">Adoptantes</field>
+            <field name="res_model">refugioggj.adoptante</field>
             <field name="view_mode">tree,form</field>
         </record>
+
 
         <!-- Menús -->
-        <menuitem name="Entradas"
-                  id="entradas.menu_root"/>
+        <menuitem name="Refugio"
+                  id="refugioggj.menu_root"/>
 
-        <menuitem name="Compra de entradas"
-                  id="entradas.menu_1"
-                  parent="entradas.menu_root"/>
+        <menuitem name="Registro de animales"
+                  id="refugioggj.menu_1"
+                  parent="refugioggj.menu_root"/>
 
-        <menuitem name="Clientes"
-                  id="entradas.menu_2"
-                  parent="entradas.menu_root"/>
+        <menuitem name="Lista de animales"
+                  id="refugioggj.menu_1_list"
+                  parent="refugioggj.menu_1"
+                  action="refugioggj.action_window"/>
 
-        <menuitem name="Lista"
-                  id="entradas.menu_1_list"
-                  parent="entradas.menu_1"
-                  action="entradas.action_window"/>
+        <menuitem name="Registro de Adoptantes"
+                  id="refugioggj.menu_2"
+                  parent="refugioggj.menu_root"/>
 
-        <menuitem name="Grupos y artistas"
-                  id="entradas.menu_1_grupos"
-                  parent="entradas.menu_1"
-                  action="entradas.action_window_artistas_grupos"/>
+        <menuitem name="Lista de adoptantes"
+                  id="refugioggj.menu_2_list"
+                  parent="refugioggj.menu_2"
+                  action="refugioggj.action_window_adoptante"/>
 
-        <menuitem name="Lista"
-                  id="entradas.menu_2_list"
-                  parent="entradas.menu_2"
-                  action="entradas.action_window_cliente"/>
+
+
+
 
     </data>
 </odoo>

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
-# from odoo import models, fields, api
+from odoo import models, fields, api
 
 class Adoptante(models.Model):
-    _name = 'refugioggj.Adoptante'
+    _name = 'refugioggj.adoptante'
     _description = 'Adoptante'
 
     nombre = fields.Char(required=True, string="Nombre")
@@ -12,7 +12,11 @@ class Adoptante(models.Model):
     telefono = fields.Char(required=True,string="Telefono")
     email = fields.Char(string="Email")
     fecha_alta = fields.Date(required=True,string="Fecha de alta")
-    solicitud_ids = fields.One2many('refugioggj.Solicitudes',string="Solicitudes")
+    solicitud_ids = fields.One2many(
+        'refugioggj.solicitudes',
+        'adoptante_id',
+        string="Solicitudes realizadas"
+    )
 
     nombre_completo = fields.Char(compute="compute_nombre_completo")
     total_solicitudes = fields.Integer(compute="compute_total_solicitudes")
@@ -20,9 +24,9 @@ class Adoptante(models.Model):
 
     @api.depends('nombre','apellidos')
     def compute_nombre_completo(self):
-        for adpotante in self:
-            if adpotante.apellidos and adpotante.nombre:
-                adoptante.nombre_completo = adoptante.nombre + ' ' + adpotante.apellidos
+        for adoptante in self:
+            if adoptante.apellidos and adoptante.nombre:
+                adoptante.nombre_completo = adoptante.nombre + ' ' + adoptante.apellidos
             else:
                 adoptante.nombre_completo = ""
 
@@ -30,13 +34,12 @@ class Adoptante(models.Model):
     @api.depends('solicitud_ids')
     def compute_total_solicitudes(self):
         for adoptante in self:
-            if adoptante.solicitud_ids:
                 adoptante.total_solicitudes = len(adoptante.solicitud_ids)
 
 
 
 class Animal(models.Model):
-    _name = 'refugioggj.Animal'
+    _name = 'refugioggj.animal'
     _description = 'Animal'
 
     nombre = fields.Char(required=True,string="Nombre")
@@ -54,7 +57,7 @@ class Animal(models.Model):
     sexo = fields.Selection(selection=[('m','Macho'), ('h','Hembra')], default='m')
     fecha_nacimiento = fields.Date()
     fecha_ingreso = fields.Date(required=True,string="Fecha de ingreso")
-    imagen = fields.binary(string="Imagen")
+    imagen = fields.Binary(string="Imagen")
     estado = fields.Selection(
         selection=[
             ('disp', 'Disponible'),
@@ -64,25 +67,37 @@ class Animal(models.Model):
         string='Estado',
         default='disp'
     )
-    solicitud_ids = fields.One2many('refugioggj.Solicitudes',string="Solicitudes")
+    solicitud_ids = fields.One2many(
+        'refugioggj.solicitudes',
+        'animal_id',
+        string="Solicitudes de adopción"
+    )
     total_solicitudes = fields.Integer(compute="compute_total_solicitudes")
 
     @api.depends('solicitud_ids')
     def compute_total_solicitudes(self):
         for adoptante in self:
-            if adoptante.solicitud_ids:
                 adoptante.total_solicitudes = len(adoptante.solicitud_ids)
 
 
 
 class Solicitudes(models.Model):
-    _name = 'refugioggj.Solicitudes'
+    _name = 'refugioggj.solicitudes'
     _description = 'Solicitudes'
 
     referencia = fields.Char(string="Referencia",required=True)
-    fecha_alta = fields.Date(string="Fecha de alta",required=True)
-    adoptante_id = fields.Many2one('refugioggj.Adoptante',string="Adoptante")
-    animal_id = fields.Many2one('refugioggj.Animal',string="Animal")
+    fecha_solicitud = fields.Date(string="Fecha de solicitud",required=True)
+    adoptante_id = fields.Many2one(
+        'refugioggj.adoptante',
+        string="Adoptante",
+        required=True
+    )
+
+    animal_id = fields.Many2one(
+        'refugioggj.animal',
+        string="Animal",
+        required=True
+    )
     estado = fields.Selection(
         selection=[
             ('pend', 'Peniente'),
