@@ -34,7 +34,6 @@ class Adoptante(models.Model):
     @api.depends('solicitud_ids')
     def compute_total_solicitudes(self):
         for adoptante in self:
-            if adoptante.solicitud_ids:
                 adoptante.total_solicitudes = len(adoptante.solicitud_ids)
 
 

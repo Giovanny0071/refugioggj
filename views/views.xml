@@ -78,27 +78,112 @@
         </record>
 
 
+        <!-- Lista de adoptantes -->
+        <record model="ir.ui.view" id="refugioggj.adoptnte_list">
+            <field name="name">Lista de Adoptantes</field>
+            <field name="model">refugioggj.adoptante</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nombre_completo"/>
+                    <field name="dni"/>
+                    <field name="email"/>
+                    <field name="telefono"/>
+                    <field name="fecha_alta"/>
+                </tree>
+            </field>
+        </record>
+
+          <!-- Formulario de animales-->
+        <record model="ir.ui.view" id="refugioggj.form_adoptante">
+            <field name="name">Formulario de Adoptante</field>
+            <field name="model">refugioggj.adoptante</field>
+            <field name="arch" type="xml">
+                <form string="Registro de Adoptante">
+                    <sheet>
+                        <group>
+                        <field name="nombre_completo"/>
+                        </group>
+
+                        <separator string="DATOS PERSONALES"/>
+
+                        <group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="apellidos"/>
+                        </group>
+
+                        <group>
+                            <field name="dni"/>
+                            <field name="fecha_alta"/>
+                        </group>
+                        </group>
+
+                        <separator string="DATOS DE CONTACTO"/>
+                        <group>
+                            <group> <field name="telefono"/></group>
+                            <group> <field name="total_solicitudes"/></group>
+                            <group> <field name="email"/></group>
+
+
+                        </group>
+
+                        <separator string="PESTAÑA:SOLICITUDES REALIZADAS"/>
+                        <notebook>
+                            <page string="Solicitudes de adopcion">
+                                <field name="solicitud_ids">
+                                <tree>
+                                  <field name="referencia"/>
+                                  <field name="fecha_solicitud" string="Fecha"/>
+                                  <field name="animal_id"/>
+                                  <field name="estado"/>
+                                </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
 
         <!-- Acción de Animales -->
-        <record model="ir.actions.act_window" id="entradas.action_window">
+        <record model="ir.actions.act_window" id="refugioggj.action_window">
             <field name="name">Animales</field>
             <field name="res_model">refugioggj.animal</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Accion de Adoptantes -->
+        <record model="ir.actions.act_window" id="refugioggj.action_window_adoptante">
+            <field name="name">Adoptantes</field>
+            <field name="res_model">refugioggj.adoptante</field>
             <field name="view_mode">tree,form</field>
         </record>
 
 
         <!-- Menús -->
         <menuitem name="Refugio"
-                  id="entradas.menu_root"/>
+                  id="refugioggj.menu_root"/>
 
         <menuitem name="Registro de animales"
                   id="refugioggj.menu_1"
-                  parent="entradas.menu_root"/>
+                  parent="refugioggj.menu_root"/>
 
         <menuitem name="Lista de animales"
-                  id="entradas.menu_1_list"
-                  parent="entradas.menu_1"
-                  action="entradas.action_window"/>
+                  id="refugioggj.menu_1_list"
+                  parent="refugioggj.menu_1"
+                  action="refugioggj.action_window"/>
+
+        <menuitem name="Registro de Adoptantes"
+                  id="refugioggj.menu_2"
+                  parent="refugioggj.menu_root"/>
+
+        <menuitem name="Lista de adoptantes"
+                  id="refugioggj.menu_2_list"
+                  parent="refugioggj.menu_2"
+                  action="refugioggj.action_window_adoptante"/>
 
 
 
