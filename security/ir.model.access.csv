@@ -1,5 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_refugioggj_refugioggj,refugioggj.refugioggj,model_refugioggj_refugioggj,base.group_user,1,1,1,1
-access_refugioggj_Adoptante,refugioggj.Adoptante,model_refugioggj_Adoptante,base.group_user,1,1,1,1
-access_refugioggj_Animal,refugioggj.Animal,model_refugioggj_Animal,base.group_user,1,1,1,1
-access_refugioggj_Solicitudes,refugioggj.Solicitudes,model_refugioggj_Solicitudes,base.group_user,1,1,1,1
+access_refugioggj_adoptante,refugioggj.adoptante,model_refugioggj_adoptante,base.group_user,1,1,1,1
+access_refugioggj_animal,refugioggj.animal,model_refugioggj_animal,base.group_user,1,1,1,1
+access_refugioggj_solicitudes,refugioggj.solicitudes,model_refugioggj_solicitudes,base.group_user,1,1,1,1
+
+
