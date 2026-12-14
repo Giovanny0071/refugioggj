@@ -79,7 +79,7 @@
 
 
         <!-- Lista de adoptantes -->
-        <record model="ir.ui.view" id="refugioggj.adoptnte_list">
+        <record model="ir.ui.view" id="refugioggj.adoptante_list">
             <field name="name">Lista de Adoptantes</field>
             <field name="model">refugioggj.adoptante</field>
             <field name="arch" type="xml">
@@ -146,6 +146,64 @@
             </field>
         </record>
 
+        <!-- Lista de solicitudes -->
+        <record model="ir.ui.view" id="refugioggj.solicitudes_list">
+            <field name="name">Lista de solicitudes</field>
+            <field name="model">refugioggj.solicitudes</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="referencia"/>
+                    <field name="fecha_solicitud"/>
+                    <field name="estado"/>
+                    <field name="adoptante_id"/>
+                    <field name="animal_id"/>
+                    <field name="observaciones"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <!-- Formulario de solicitudes-->
+        <record model="ir.ui.view" id="refugioggj.form_solicitud">
+            <field name="name">Formulario de Solicitud</field>
+            <field name="model">refugioggj.solicitudes</field>
+            <field name="arch" type="xml">
+                <form string="Registro de Solicitud">
+                    <sheet>
+                        <group>
+                        <field name="referencia"/>
+                        </group>
+
+                        <separator string="DATOS DE la SOLICITUD"/>
+
+                        <group>
+                        <group>
+                            <field name="fecha_solicitud"/>
+                        </group>
+
+                        <group>
+                            <field name="estado"/>
+                        </group>
+                        </group>
+
+                        <separator string="DATOS DE LA ADOPCION"/>
+                        <group>
+                            <group> <field name="adoptante_id"/></group>
+                            <group> <field name="animal_id"/></group>
+                        </group>
+
+                        <separator string="PESTAÑA:OBSERVACIONES"/>
+                        <notebook>
+                            <page string="Solicitudes de adopcion">
+                                <field name="observaciones"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
 
 
         <!-- Acción de Animales -->
@@ -159,6 +217,13 @@
         <record model="ir.actions.act_window" id="refugioggj.action_window_adoptante">
             <field name="name">Adoptantes</field>
             <field name="res_model">refugioggj.adoptante</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Accion de Solicitudes -->
+        <record model="ir.actions.act_window" id="refugioggj.action_window_solicitudes">
+            <field name="name">Solicitudes</field>
+            <field name="res_model">refugioggj.solicitudes</field>
             <field name="view_mode">tree,form</field>
         </record>
 
@@ -185,9 +250,14 @@
                   parent="refugioggj.menu_2"
                   action="refugioggj.action_window_adoptante"/>
 
+        <menuitem name="Registro de Solicitudes"
+                  id="refugioggj.menu_3"
+                  parent="refugioggj.menu_root"/>
 
-
-
+        <menuitem name="Lista de Solicitudes"
+                  id="refugioggj.menu_3_list"
+                  parent="refugioggj.menu_3"
+                  action="refugioggj.action_window_solicitudes"/>
 
     </data>
 </odoo>

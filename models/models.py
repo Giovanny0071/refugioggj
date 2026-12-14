@@ -5,7 +5,7 @@ from odoo import models, fields, api
 class Adoptante(models.Model):
     _name = 'refugioggj.adoptante'
     _description = 'Adoptante'
-
+    _rec_name = 'nombre'
     nombre = fields.Char(required=True, string="Nombre")
     apellidos = fields.Char(required=True,string="Apellidos")
     dni = fields.Char(required=True,string="DNI")
@@ -41,7 +41,7 @@ class Adoptante(models.Model):
 class Animal(models.Model):
     _name = 'refugioggj.animal'
     _description = 'Animal'
-
+    _rec_name = 'nombre'
     nombre = fields.Char(required=True,string="Nombre")
     especie = fields.Selection(
         selection=[
@@ -100,7 +100,7 @@ class Solicitudes(models.Model):
     )
     estado = fields.Selection(
         selection=[
-            ('pend', 'Peniente'),
+            ('pend', 'Pendiente'),
             ('aprob', 'Aprobada'),
             ('rechaz', 'Rechaza')
         ],
