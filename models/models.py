@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-
+import logging
 from odoo import models, fields, api
 from datetime import date
+
+_logger = logging.getLogger(__name__)
+
 class Adoptante(models.Model):
     _name = 'refugioggj.adoptante'
     _description = 'Adoptante'
@@ -35,6 +38,12 @@ class Adoptante(models.Model):
     def compute_total_solicitudes(self):
         for adoptante in self:
                 adoptante.total_solicitudes = len(adoptante.solicitud_ids)
+
+    @api.model
+    def create(self, vals):
+        registroAdoptante = super().create(vals)
+        _logger.info(f"Se ha creado un animal: {registroAdoptante.nombre}")
+        return registroAdoptante
 
 
 class Animal(models.Model):
@@ -84,6 +93,7 @@ class Animal(models.Model):
         for animal in self:
             for letra in animal.nombre :
                 if letra.isdigit():
+                    _logger.warning("Ha ocurrido una excepcion: El nombre no puede contener numeros")
                     raise ValueError("El nombre no puede contener numeros")
 
 
@@ -91,7 +101,15 @@ class Animal(models.Model):
     def check_fecha_nacimiento(self):
         for animal in self:
             if animal.fecha_nacimiento > date.today():
+                _logger.warning("Ha ocurrido una excepcion: La fecha de nacimiento no puede ser posterior a hoy")
                 raise ValueError("La fecha de nacimiento no puede ser posterior a hoy")
+
+    @api.model
+    def create(self, vals):
+        registroAnimal = super().create(vals)
+
+        _logger.info(f"Se ha creado un animal: {registroAnimal.nombre}")
+        return registroAnimal
 
 
 class Solicitudes(models.Model):
@@ -121,3 +139,17 @@ class Solicitudes(models.Model):
         default='pend'
     )
     observaciones = fields.Text(string="Observaciones")
+
+    @api.model
+    def create(self, vals):
+        registroSolicitud = super().create(vals)
+
+        _logger.info(f"Se ha creado una solicitud: {registroSolicitud.referencia} y ID: {registroSolicitud.id}")
+        return registroSolicitud
+
+    def write(self, vals):
+        solicitud = super().write(vals)
+
+        _logger.info(f"Se ha modificado la solicitud con referencia {solicitud.referencia} y ID: {solicitud.id}")
+
+        return solicitud
